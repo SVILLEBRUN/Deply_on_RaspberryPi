@@ -143,6 +143,12 @@ services:
 
     tv-time-db:
         container_name: tv-time-db
+        # Logs kept in the host's journal (journald), whose retention is capped at one year by
+        # MaxRetentionSec in /etc/systemd/journald.conf: the tv-time privacy policy promises 12 months
+        logging:
+            driver: journald
+            options:
+                tag: tv-time-db
         image: postgres:18
         platform: linux/arm64
         ports:
@@ -166,6 +172,12 @@ services:
     # Pas d'env_file : JWT_SECRET, GOOGLE_CLIENT_ID et NODE_ENV du .env partagé appartiennent à movie-db-app.
     tv-time-backend:
         container_name: tv-time-backend
+        # Logs kept in the host's journal (journald), whose retention is capped at one year by
+        # MaxRetentionSec in /etc/systemd/journald.conf: the tv-time privacy policy promises 12 months
+        logging:
+            driver: journald
+            options:
+                tag: tv-time-backend
         image: sebvillebrun/tv-time-backend:latest
         platform: linux/arm64
         ports:
@@ -204,6 +216,12 @@ services:
     # il est surchargé ici par les variables NUXT_*.
     tv-time-frontend:
         container_name: tv-time-frontend
+        # Logs kept in the host's journal (journald), whose retention is capped at one year by
+        # MaxRetentionSec in /etc/systemd/journald.conf: the tv-time privacy policy promises 12 months
+        logging:
+            driver: journald
+            options:
+                tag: tv-time-frontend
         image: sebvillebrun/tv-time-frontend:latest
         platform: linux/arm64
         ports:

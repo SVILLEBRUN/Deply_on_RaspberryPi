@@ -216,7 +216,7 @@ services:
         environment:
             - NUXT_APP_BASE_URL=/tv-time/
             - NUXT_MY_PROXY_URL=http://tv-time-backend:3001/tv-time/api
-            - NUXT_PUBLIC_GOOGLE_AUTH_CLIENT_ID=${GOOGLE_CLIENT_ID_TV_TIME}
+            - NUXT_PUBLIC_GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID_TV_TIME}
 
 volumes:
     airjewels-db-data:
